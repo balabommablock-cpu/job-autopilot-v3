@@ -1,0 +1,77 @@
+search:
+  keywords:
+    - "hiring product manager"
+    - "looking for PM"
+    - "product manager opening"
+    - "hiring head of product"
+    - "looking for VP product"
+    - "product lead opening"
+    - "need a senior PM"
+    - "PM role open"
+    - "product manager join"
+    - "building product team"
+    - "hiring for product"
+    - "DM me product manager"
+    - "send your resume product"
+    - "product manager remote"
+    - "senior product manager hiring"
+    - "group product manager hiring"
+    - "staff product manager"
+    - "AI product manager"
+    - "product manager AI startup"
+    - "product manager SaaS"
+    - "product manager platform"
+    - "technical product manager hiring"
+    - "product marketing manager hiring"
+    - "GTM lead hiring"
+    - "go-to-market manager hiring"
+    - "hiring PM AI"
+    - "product manager we're hiring"
+    - "join us product manager"
+    - "product manager opportunity"
+    - "product manager role"
+
+  keywords_india:
+    - "hiring PM India"
+    - "product manager bangalore"
+    - "product manager mumbai"
+    - "product manager remote India"
+    - "AI product manager India"
+    - "startup hiring PM India"
+    - "product manager hyderabad"
+    - "product manager delhi"
+    - "senior PM India hiring"
+    - "head of product India"
+
+  excluded_companies:
+    - "Motilal Oswal"
+
+  max_post_age_hours: 168
+  target_posts_with_email: 500
+
+apify:
+  actors:
+    twitter: "apidojo/tweet-scraper"
+    linkedin_posts: "curious_coder/linkedin-post-search-scraper"
+
+claude:
+  model: "claude-sonnet-4-20250514"
+
+gmail:
+  sender_email: "rishabh.balabomma@gmail.com"
+  sender_name: "Rishabh Balabomma"
+  daily_limit: 500
+  delay_between_emails_seconds: 10
+  warmup:
+    week_1: 100
+    week_2: 250
+    week_3: 400
+    week_4_plus: 500
+
+imessage:
+  recipient: "${IMESSAGE_RECIPIENT}"
+
+followup:
+  nudge_1_days: 5
+  nudge_2_days: 12
+  close_loop_days: 20

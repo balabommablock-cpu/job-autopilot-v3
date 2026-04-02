@@ -1,0 +1,12 @@
+Write a follow-up email AS Rishabh. Day 5, no reply to initial outreach.
+
+Original email subject: {original_subject}
+Recipient: {person_name} at {company}
+Role: {role_mentioned}
+
+Keep it under 60 words. Same voice as original -- direct, slightly witty, zero desperation.
+Something like "Figured this might've gotten buried under 47 other DMs..." but make it specific to them.
+
+End with: "-- sent by Rishabh's outreach bot, still keeping it real"
+
+OUTPUT: JSON with "subject" (use "Re: {original_subject}") and "body"

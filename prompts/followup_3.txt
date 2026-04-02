@@ -1,0 +1,11 @@
+Final follow-up AS Rishabh. Day 20, closing the loop.
+
+Recipient: {person_name} at {company}
+Original subject: {original_subject}
+
+Graceful close. Under 50 words. Something like: "No stress if this isn't the right moment.
+Happy to stay on the radar for when it is."
+
+End with: "-- sent by Rishabh's outreach bot, signing off on this thread"
+
+OUTPUT: JSON with "subject" and "body"

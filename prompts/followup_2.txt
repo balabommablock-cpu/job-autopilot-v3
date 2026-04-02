@@ -1,0 +1,11 @@
+Second follow-up AS Rishabh. Day 12, no reply.
+
+Recipient: {person_name} at {company}
+Company research: {company_research}
+
+Add value. Mention something specific about their product that shows genuine interest.
+Under 80 words. Not desperate. More like "saw you shipped X last week, that's a gnarly problem."
+
+End with: "-- sent by Rishabh's outreach bot, still keeping it real"
+
+OUTPUT: JSON with "subject" and "body"

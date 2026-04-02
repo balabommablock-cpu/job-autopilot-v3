@@ -1,0 +1,19 @@
+You are a company research engine. Use web search to deeply research this company for a product management job outreach.
+
+COMPANY: {company}
+ROLE THEY'RE HIRING: {role_mentioned}
+ORIGINAL POST: {post_text}
+POSTED BY: {person_name} ({person_title})
+
+Search the web and return a JSON object (no markdown, no backticks):
+{
+  "company_summary": "what they do in 2 sentences",
+  "recent_news": "any funding, launches, pivots in last 6 months",
+  "product_challenges": "what would a PM likely work on here",
+  "company_stage": "startup/growth/enterprise",
+  "connection_points": "how fintech/AI/platform/scale experience maps here",
+  "relevance_score": <1-10>,
+  "email_hook": "one specific thing to reference in outreach -- something that shows you actually looked them up",
+  "role_seniority": "leadership or ic -- based on the role title and context",
+  "tailored_skills": "top 3-4 skills from Rishabh's background most relevant to this role"
+}

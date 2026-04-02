@@ -1,0 +1,33 @@
+# Secrets
+.env
+*.env
+
+# Data files (contain personal emails, names)
+data/
+*.xlsx
+*.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated resumes (contain personal info)
+resumes/
+
+# Logs
+logs/
+*.log
+
+# Claude artifacts
+.claude/
