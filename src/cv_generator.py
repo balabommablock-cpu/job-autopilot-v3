@@ -202,6 +202,28 @@ SKILLS = {
 }
 
 
+# Domain-based bullet reordering for Motilal Oswal experience
+# Indices reference EXPERIENCE[0]["bullets"]:
+# 0: AI Recommendation Engine
+# 1: Customer Data Platform
+# 2: Cross-Border Trading Platform
+# 3: Regulatory Compliance & Account Aggregator
+# 4: Digital Acquisition
+# 5: AI Tooling & Experimentation
+DOMAIN_BULLET_ORDER = {
+    "ai": [0, 5, 1, 2, 3, 4],
+    "fintech": [2, 3, 0, 1, 4, 5],
+    "data": [1, 0, 5, 2, 3, 4],
+    "devtools": [5, 0, 1, 2, 3, 4],
+    "health": [3, 1, 0, 2, 4, 5],
+    "security": [3, 0, 1, 2, 4, 5],
+    "b2b": [1, 2, 0, 3, 4, 5],
+    "robotics": [0, 5, 1, 2, 3, 4],
+    "edtech": [4, 1, 0, 5, 2, 3],
+    "ecommerce": [4, 1, 2, 0, 3, 5],
+}
+
+
 def _build_styles():
     styles = getSampleStyleSheet()
 
@@ -253,7 +275,7 @@ def _build_styles():
     return styles
 
 
-def generate_resume(role_title: str, company: str = "", research: dict = None) -> str:
+def generate_resume(role_title: str, company: str = "", research: dict = None, domain: str = "") -> str:
     """
     Generate an ATS-friendly PDF resume tailored for the given role.
     Returns the file path to the generated PDF.
@@ -300,8 +322,6 @@ def generate_resume(role_title: str, company: str = "", research: dict = None) -
 
     for job in EXPERIENCE:
         # Company + date on same line
-        company_date = f'<b>{job["company"]}</b><spacer length="0"/>'
-        date_right = f'<para alignment="right">{job["date"]}</para>'
         story.append(Paragraph(
             f'{job["company"]}<spacer length="200"/>{job["date"]}',
             styles["CompanyLine"],
@@ -310,7 +330,14 @@ def generate_resume(role_title: str, company: str = "", research: dict = None) -
         title_key = "title_leadership" if leadership else "title_ic"
         story.append(Paragraph(job[title_key], styles["RoleLine"]))
 
-        for bullet in job["bullets"]:
+        # Reorder bullets based on target company domain
+        bullets = job["bullets"]
+        if domain and job["company"] == "Motilal Oswal Financial Services":
+            order = DOMAIN_BULLET_ORDER.get(domain)
+            if order:
+                bullets = [job["bullets"][i] for i in order if i < len(job["bullets"])]
+
+        for bullet in bullets:
             story.append(Paragraph(f"\u2022 {bullet}", styles["ResumeBullet"]))
 
     # ── Education ──
